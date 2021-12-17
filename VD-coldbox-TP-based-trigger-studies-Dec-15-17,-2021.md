@@ -24,10 +24,11 @@ Configurations were generated for a range of `n_channel` thresholds, as follows:
 
 ## Good runs
 
-Run 12362 used channel threshold 10 and contains good events, with a small readout window
-Run 12363 used channel threshold 10 and contains good events, with a larger readout window (30k timestamp ticks before and after, ie 1200 TPC samples)
+* Run 12362 used channel threshold 10 and contains good events, with a small readout window
+* Run 12363 used channel threshold 10 and contains good events, with a larger readout window (30k timestamp ticks before and after, ie 1200 TPC samples)
+* Run 12385 used channel threshold 15 and contains a mix of empty fragments and good events, with large readout window.
 
-Later runs had good triggers mixed with empty fragments due to some delay in the trigger chain that still needs to be investigated.
+Other runs had good triggers mixed with empty fragments due to some delay in the trigger chain that still needs to be investigated.
 
 ## TP generation
 
