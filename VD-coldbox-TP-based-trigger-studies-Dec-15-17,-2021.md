@@ -1,0 +1,39 @@
+Aim: to demonstrate TP generation and triggering based on TPs in the VD coldbox. Ideally to get horizontal muons (ie, those with a large number of channels hit).
+
+Successful tests were run on 2021-12-16, in which triggers were generated based on TPs fed into the full trigger chain, with the horizontal muon trigger activity and trigger candidate finders.
+
+## Software details
+
+The working area `/nfs/sw/dunedaq/dunedaq-v2.8.2-dqm-tpg-and-recording/work` was used with packages checked out at these git hashes:
+
+```$ for i in $(find . -maxdepth 1 -mindepth 1 -type d | grep -v 'perftools' | sort); do cd $i; hash=$(git show --pretty='%h' | head -1); branch=$(git branch | grep '\* '); printf "%-20s %-10s %s\n" "$i" "$hash" "$branch"; cd ..; done
+./detchannelmaps     dc49d73    * thea/pdsp_crate_fix
+./dfmodules          4a8d263    * philiprodrigues/write-tpsets-via-serialization
+./dqm                33f7a4d    * jmcarcell/new-fourier
+./flxlibs            2b8298a    * patch/2.8.2
+./minidaqapp         f38b44b    * philiprodrigues/vd-coldbox-tp-trigger
+./readout            50aaa61    * philiprodrigues/use-channel-map
+./trigger            be76fe1    * batchelor/horizontalMuon_2.8.2
+./triggeralgs        6bca630    * batchelor/horizontalMuon_2.8.2```
+
+Configurations were generated for a range of `n_channel` thresholds, as follows:
+
+```for ch in 10 15; do python -m minidaqapp.nanorc.mdapp_multiru_gen --number-of-data-producers 7 --use-felix --ers-impl cern --opmon-impl cern --host-df np04-srv-002 --host-ru np04-srv-030 --host-trigger np04-srv-002 --host-hsi np04-srv-030 --output-path /data0 --op-env np02_bde_coldbox --partition-name np02_coldbox --trigger-window-before-ticks 200000 --trigger-window-after-ticks 4800 --use-hsi-hw --hsi-device-name PROD_MASTER_VDC_CH --timing-hw-connections-file /nfs/sw/dunedaq/dunedaq-v2.8.2-dqm/configurations/connections.xml --hsi-re-mask 0 --hsi-source 1 --control-timing-hw --trigger-rate-hz 1 --region-id 4 --enable-software-tpg --enable-raw-recording --enable-tpset-writing --tpg-channel-map VDColdboxChannelMap --trigger-activity-plugin TriggerActivityMakerHorizontalMuonPlugin --trigger-candidate-plugin TriggerCandidateMakerHorizontalMuonPlugin --trigger-activity-config "dict(n_channels_threshold=${ch}, window_length=10000, adj_tolerance = 3)"      ../configurations/np02_coldbox_daq_test_tp_trigger_channel_threshold${ch}; done```
+
+## Good runs
+
+Run 12362 used channel threshold 10 and contains good events, with a small readout window
+Run 12363 used channel threshold 10 and contains good events, with a larger readout window (30k timestamp ticks before and after, ie 1200 TPC samples)
+
+Later runs had good triggers mixed with empty fragments due to some delay in the trigger chain that still needs to be investigated.
+
+## TP generation
+
+The TP generation was done with the software-based trigger primitive generation, as used in ProtoDUNE-SP I. This was based on a modified v2.8.2 version of the `readout` package. The main change was adding correct(?) channel mapping based on the VD coldbox channel map.
+
+Various caveats:
+
+* Channels are split into collection and induction streams, based on the channel mapping in _ProtoDUNE-SP_. Then the TP finding is done on only the channels in the collection stream. As the VD coldbox channel mapping is quite different to ProtoDUNE-SP, this means that a subset of collection channels and a subset of induction channels are actually processed. An attempt was made to process all of the channels on the same thread, but np04-srv-030 (where the VD coldbox FELIX lives) was not able to keep up.
+* There appear to be some extremely noisy channels, which are not yet understood.
+
+## Trigger chain
