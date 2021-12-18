@@ -1,6 +1,6 @@
 Aim: to demonstrate TP generation and triggering based on TPs in the VD coldbox. Ideally to get horizontal muons (ie, those with a large number of channels hit).
 
-Successful tests were run on 2021-12-16, in which triggers were generated based on TPs fed into the full trigger chain, with the horizontal muon trigger activity (TA) and trigger candidate (TC) makers.
+Successful tests were run on 2021-12-16, in which triggers were generated based on TPs fed into the full trigger chain, which are subsequently processed by the horizontal muon trigger activity (TA) and trigger candidate (TC) makers.
 
 ## Software details
 
