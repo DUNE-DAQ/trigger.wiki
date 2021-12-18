@@ -47,9 +47,11 @@ For Coldbox testing, the configuration was kept relaxed so that the adjacency ch
 
 ### Coldbox Parameters
 
-* The `window_length` for a TA was set to 10000 ticks.
-* Triggers were successfully generated for values of `n_channels_threshold` set to 10 and 15.
+* `window_length` - Was set to (400 Frames x 25ns) = 10000 ticks.
+* `n_channels_threshold` - Triggers were successfully generated for values of 10 and 15.
 
 ## TC Generation
+
+During the Coldbox tests, a trivial TC maker logic was used. This means that TCs are generated with a one-to-one correspondence with TAs. The window size of the TCs were extended on both ends by 30000 ticks to ensure the full track of a muon could be seen in the event display.
 
 ## Trigger Chain
