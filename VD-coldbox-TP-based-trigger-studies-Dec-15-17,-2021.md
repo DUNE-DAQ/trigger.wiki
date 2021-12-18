@@ -41,6 +41,8 @@ Various caveats:
 
 ## TA Generation
 
+The horizontal muon TA generation monitors the incoming TPs over time with a configurable size window object, using the parameter `window_length`. 
+
 ## TC Generation
 
 ## Trigger Chain
