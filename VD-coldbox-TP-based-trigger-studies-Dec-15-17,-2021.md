@@ -6,7 +6,7 @@ Successful tests were run on 2021-12-16, in which triggers were generated based 
 
 The working area `/nfs/sw/dunedaq/dunedaq-v2.8.2-dqm-tpg-and-recording/work` was used with packages checked out at these git hashes:
 
-```$ for i in $(find . -maxdepth 1 -mindepth 1 -type d | grep -v 'perftools' | sort); do cd $i; hash=$(git show --pretty='%h' | head -1); branch=$(git branch | grep '\* '); printf "%-20s %-10s %s\n" "$i" "$hash" "$branch"; cd ..; done
+```$for i in $(find . -maxdepth 1 -mindepth 1 -type d | grep -v 'perftools' | sort); do cd $i; hash=$(git show --pretty='%h' | head -1); branch=$(git branch | grep '\* '); printf "%-20s %-10s %s\n" "$i" "$hash" "$branch"; cd ..; done
 ./detchannelmaps     dc49d73    * thea/pdsp_crate_fix
 ./dfmodules          4a8d263    * philiprodrigues/write-tpsets-via-serialization
 ./dqm                33f7a4d    * jmcarcell/new-fourier
