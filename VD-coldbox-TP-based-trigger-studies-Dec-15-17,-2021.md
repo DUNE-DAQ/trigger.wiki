@@ -45,7 +45,7 @@ The horizontal muon TA generation monitors the incoming TPs over time with a con
 
 For Coldbox testing, the configuration was kept relaxed so that the adjacency checking functionality was not used. This means that the `n_channels_threshold` corresponds simply to the number of unique channels hit within the current window. That is, if the number of unique channels hit within the window exceeds the configured value of `n_channels_threshold`, a TA will be generated.
 
-Coldbox Parameters:
+### Coldbox Parameters
 
 * The `window_length` for a TA was set to 10000 ticks.
 * Triggers were successfully generated for values of `n_channels_threshold` set to 10 and 15.
