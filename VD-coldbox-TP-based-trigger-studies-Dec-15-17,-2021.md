@@ -53,6 +53,6 @@ For Coldbox testing, the configuration was kept relaxed so that the adjacency ch
 
 ## TC Generation
 
-Similarly, the TC generation monitor the incoming TAs
+Similarly, TC generation monitors the incoming TAs within a TC window object and issues a TC when a specified threshold such as `adc_integral` or `n_channels_threhold` is met. However, during the Coldbox tests, a trivial TC maker logic was used. This means that TCs are simply generated with a one-to-one correspondence with TAs. 
 
-During the Coldbox tests, a trivial TC maker logic was used. This means that TCs are generated with a one-to-one correspondence with TAs. The window size of the TCs were extended on both ends by 30000 ticks to ensure the full track of a muon could be seen in the event display.
+The TC window size is determined by the start time of the earliest TA in the window and the end time of last TA in the TC window. For Coldbox testing, this simply corresponds to the start and end times of the **single** TA that is used to generate the TC. The window size of the TCs were therefore extended on both ends by 30000 ticks during testing to ensure all particle activity could be seen in the event display.
