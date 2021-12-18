@@ -39,7 +39,7 @@ Various caveats:
 * Channels are split into collection and induction streams, based on the channel mapping in _ProtoDUNE-SP_. Then the TP finding is done on only the channels in the collection stream. As the VD coldbox channel mapping is quite different to ProtoDUNE-SP, this means that a subset of collection channels and a subset of induction channels are actually processed. An attempt was made to process all of the channels on the same thread, but np04-srv-030 (where the VD coldbox FELIX lives) was not able to keep up.
 * There appear to be some extremely noisy channels, which are not yet understood.
 
-## TA Genration
+## TA Generation
 
 ## TC Generation
 
