@@ -41,7 +41,7 @@ Various caveats:
 
 ## TA Generation
 
-The horizontal muon TA generation monitors the incoming TPs over time with a configurable size window object, using the parameter: `window_length`. The basic idea is that a horizontally travelling muon will produce hits across many adjacent wire channels of the Coldbox APA, and when the number of channels hit exceed the given configurable threshold, called `n_channels_threshold`, a TA is made and passed to the TC maker, the next level in the hierarchy of trigger generation.
+The horizontal muon TA generation monitors the incoming TPs over time with a configurable size window object, using the parameter: `window_length`. The basic idea is that a horizontally travelling muon will produce hits across many adjacent wire channels of the Coldbox APA, and when the number of channels hit exceed the given configurable threshold, called `n_channels_threshold`, a TA is made and passed to the TC maker, the next level up in the hierarchy of trigger generation.
 
 For Coldbox testing, the configuration was kept relaxed so that the adjacency checking functionality was not used. This means that the `n_channels_threshold` corresponds simply to the number of unique channels hit within the current window. That is, if the number of unique channels hit within the window exceeds the configured value of `n_channels_threshold`, a TA will be generated.
 
