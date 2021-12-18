@@ -30,6 +30,7 @@ Configurations were generated for a range of `n_channel_threshold` values, as fo
 
 Other runs had good triggers mixed with empty fragments due to some delay in the trigger chain that still needs to be investigated.
 
+# Trigger Chain
 ## TP Generation
 
 The TP generation was done with the software-based trigger primitive generation, as used in ProtoDUNE-SP I. This was based on a modified v2.8.2 version of the `readout` package. The main change was adding correct(?) channel mapping based on the VD coldbox channel map.
@@ -52,6 +53,6 @@ For Coldbox testing, the configuration was kept relaxed so that the adjacency ch
 
 ## TC Generation
 
-During the Coldbox tests, a trivial TC maker logic was used. This means that TCs are generated with a one-to-one correspondence with TAs. The window size of the TCs were extended on both ends by 30000 ticks to ensure the full track of a muon could be seen in the event display.
+Similarly, the TC generation monitor the incoming TAs
 
-## Trigger Chain
+During the Coldbox tests, a trivial TC maker logic was used. This means that TCs are generated with a one-to-one correspondence with TAs. The window size of the TCs were extended on both ends by 30000 ticks to ensure the full track of a muon could be seen in the event display.
