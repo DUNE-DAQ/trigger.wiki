@@ -49,7 +49,7 @@ For Coldbox testing, the configuration was kept relaxed so that the adjacency ch
 
 ### Coldbox Parameters
 
-* `window_length` - Was set to (400 Frames x 25ns) = 10000 ticks.
+* `window_length` - Was set to (400 frames x 25ns) = 10000 timestamp ticks.
 * `n_channels_threshold` - Triggers were successfully generated for values of 10 and 15.
 
 ## TC Generation
